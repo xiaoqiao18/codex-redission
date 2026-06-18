@@ -1,0 +1,24 @@
+server:
+  port: ${SERVER_PORT:8080}
+
+spring:
+  application:
+    name: redisson-lock-demo
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/${MYSQL_DATABASE:redisson_lock_demo}?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USERNAME:root}
+    password: ${MYSQL_PASSWORD:root}
+
+redisson:
+  single-server-config:
+    address: redis://${REDIS_HOST:127.0.0.1}:${REDIS_PORT:6379}
+    database: ${REDIS_DATABASE:0}
+    connection-minimum-idle-size: 4
+    connection-pool-size: 16
+  threads: 8
+  netty-threads: 16
+
+logging:
+  level:
+    com.example.redissonlockdemo: info
